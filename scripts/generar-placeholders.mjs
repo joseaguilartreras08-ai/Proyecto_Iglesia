@@ -42,7 +42,7 @@ function svgLogo(trazo, acento, texto) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Logo provisional de C.I.L.M. Hechos">
   <g transform="translate(100 0)">${emblema(trazo, acento)}</g>
   <text x="200" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="600" letter-spacing="2" fill="${texto}">C.I.L.M. Hechos</text>
-  <text x="200" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="1.6" fill="${texto}">CENTRO INTERNACIONAL DE LIBERACIÓN Y MILAGROS</text>
+  <text x="200" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="0.8" fill="${texto}">CENTRO INTERNACIONAL DE LIBERACIÓN Y MILAGROS</text>
   <text x="200" y="284" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="3" fill="${texto}">CASA HECHOS</text>
 </svg>\n`;
 }
