@@ -40,7 +40,8 @@
   --shadow-video: 0 20px 50px -12px rgb(0 0 0 / 0.6);
 
   /* ---------- Movimiento ---------- */
-  --animate-entrada-video: entrada-video 250ms ease-out both;
+  /* `backwards`: al terminar no retiene transform, que es lo que usa el arrastre. */
+  --animate-entrada-video: entrada-video 250ms ease-out backwards;
 
   @keyframes entrada-video {
     from {
