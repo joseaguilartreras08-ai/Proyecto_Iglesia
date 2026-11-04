@@ -1,5 +1,6 @@
 import { Baby, Camera, HandHeart, Music, Sparkles, Users, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
+import { FormularioVoluntariado } from "@/components/formularios/FormularioVoluntariado";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -52,6 +53,9 @@ export default async function VoluntariadoPage() {
       <Section tono="lila" id="unirme">
         <Container angosto>
           <Heading>Quiero unirme</Heading>
+          <Card className="mt-8 p-6 sm:p-8">
+            <FormularioVoluntariado equipos={equipos.map(({ id, nombre }) => ({ id, nombre }))} />
+          </Card>
         </Container>
       </Section>
     </>

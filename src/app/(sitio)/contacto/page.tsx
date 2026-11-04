@@ -1,5 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { FormularioContacto } from "@/components/formularios/FormularioContacto";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { MapaSede } from "@/components/secciones/MapaSede";
 import { Card } from "@/components/ui/Card";
@@ -32,6 +33,9 @@ export default async function ContactoPage() {
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
             <Heading como={3}>Envíanos un mensaje</Heading>
+            <Card className="mt-8 p-6 sm:p-8">
+              <FormularioContacto />
+            </Card>
           </div>
           <div className="space-y-6">
             <Card className="space-y-3 p-6">

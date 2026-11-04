@@ -1,5 +1,6 @@
 import { Cross, Droplets, Footprints } from "lucide-react";
 import type { Metadata } from "next";
+import { FormularioOracion } from "@/components/formularios/FormularioOracion";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -45,6 +46,9 @@ export default function OracionPage() {
       <Section tono="lila" id="peticion">
         <Container angosto>
           <Heading>Envía tu petición</Heading>
+          <Card className="mt-8 p-6 sm:p-8">
+            <FormularioOracion />
+          </Card>
         </Container>
       </Section>
 
