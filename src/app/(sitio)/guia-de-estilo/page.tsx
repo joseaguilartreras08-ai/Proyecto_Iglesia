@@ -181,7 +181,9 @@ export default function GuiaDeEstiloPage() {
             Párrafos: sans legible. La fuente definitiva está por confirmar (punto abierto n.º 2) y
             se cambia en un solo archivo, src/lib/fonts.ts.
           </p>
-          <Heading nivel={1}>Título de nivel 1</Heading>
+          <Heading nivel={2} como={1}>
+            Título de nivel 1
+          </Heading>
           <Heading nivel={2} antetitulo="Antetítulo">
             Título de nivel 2
           </Heading>

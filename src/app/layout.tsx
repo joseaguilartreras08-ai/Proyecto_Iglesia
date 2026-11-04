@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: siteConfig.nombreCorto, template: `%s | ${siteConfig.nombreCorto}` },
   description: siteConfig.descripcion,
+  openGraph: {
+    title: siteConfig.nombreCorto,
+    description: siteConfig.descripcion,
+    siteName: siteConfig.nombreCorto,
+    locale: "es_CO",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

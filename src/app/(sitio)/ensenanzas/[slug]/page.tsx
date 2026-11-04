@@ -9,6 +9,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { getEnsenanzaPorSlug, getPredicadores, getTemas, getTodasLasEnsenanzas } from "@/lib/data";
 import { fechaLarga } from "@/lib/formato";
+import { crearMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,11 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ensenanza = await getEnsenanzaPorSlug(slug);
   if (!ensenanza) return { title: "Mensaje no encontrado" };
-  return {
-    title: ensenanza.titulo,
-    description: ensenanza.descripcion,
-    openGraph: { title: ensenanza.titulo, description: ensenanza.descripcion },
-  };
+  return crearMetadata({
+    titulo: ensenanza.titulo,
+    descripcion: ensenanza.descripcion,
+    ruta: `/ensenanzas/${ensenanza.slug}`,
+  });
 }
 
 export default async function EnsenanzaPage({ params }: Props) {

@@ -1,18 +1,19 @@
 import { Compass, Flame, Heart, ShieldCheck, Sparkles, Users } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getPastores } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Quiénes somos",
-  description:
+export const metadata = crearMetadata({
+  titulo: "Quiénes somos",
+  descripcion:
     "Conoce la visión, la misión, la historia, los valores y los pastores de C.I.L.M. Hechos.",
-};
+  ruta: "/quienes-somos",
+});
 
 const historia = [
   { anio: "[Año]", hito: "[Cómo nació la iglesia]" },

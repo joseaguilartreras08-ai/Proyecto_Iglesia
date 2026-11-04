@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Política de tratamiento de datos",
-  description: "Cómo trata C.I.L.M. Hechos tus datos personales, conforme a la Ley 1581 de 2012.",
-};
+export const metadata = crearMetadata({
+  titulo: "Política de tratamiento de datos",
+  descripcion: "Cómo trata C.I.L.M. Hechos tus datos personales, conforme a la Ley 1581 de 2012.",
+  ruta: "/politica-de-datos",
+});
 
 /** RNF-06. Texto marcador: debe revisarlo quien corresponda antes de publicar. */
 export default function PoliticaDeDatosPage() {

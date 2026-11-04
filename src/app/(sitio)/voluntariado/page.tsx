@@ -1,17 +1,18 @@
 import { Baby, Camera, HandHeart, Music, Sparkles, Users, type LucideIcon } from "lucide-react";
-import type { Metadata } from "next";
 import { FormularioVoluntariado } from "@/components/formularios/FormularioVoluntariado";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getEquiposVoluntariado } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Voluntariado",
-  description: "Únete a los equipos de servicio de C.I.L.M. Hechos.",
-};
+export const metadata = crearMetadata({
+  titulo: "Voluntariado",
+  descripcion: "Únete a los equipos de servicio de C.I.L.M. Hechos.",
+  ruta: "/voluntariado",
+});
 
 const iconos: Record<string, LucideIcon> = {
   music: Music,

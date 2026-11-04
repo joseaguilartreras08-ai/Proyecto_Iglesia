@@ -1,18 +1,19 @@
 import { Landmark } from "lucide-react";
-import type { Metadata } from "next";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { urlConfigurada } from "@/lib/enlaces";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Ofrendas",
-  description: "Información para ofrendar y apoyar la obra de C.I.L.M. Hechos.",
-};
+export const metadata = crearMetadata({
+  titulo: "Ofrendas",
+  descripcion: "Información para ofrendar y apoyar la obra de C.I.L.M. Hechos.",
+  ruta: "/ofrendas",
+});
 
 export default function OfrendasPage() {
   const { versiculo, cuentas, enlacePago } = siteConfig.ofrendas;

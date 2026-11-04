@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/IconosMarca";
 import { Container } from "@/components/ui/Container";
 import { BotonVerVideo } from "@/components/video/BotonVerVideo";
+import { EspacioVideo } from "@/components/video/FloatingVideoPlayer";
 import { getAhora, getSedes } from "@/lib/data";
 import { urlConfigurada, whatsappHref } from "@/lib/enlaces";
 import { hora12, nombreDia } from "@/lib/formato";
@@ -141,6 +142,7 @@ export async function Footer() {
           </div>
         </Container>
       </div>
+      <EspacioVideo />
     </footer>
   );
 }

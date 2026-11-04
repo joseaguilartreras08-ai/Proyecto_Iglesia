@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getEventoPorSlug, getEventos, getSedes } from "@/lib/data";
 import { compartirWhatsappHref } from "@/lib/enlaces";
 import { fechaLarga, horaDe } from "@/lib/formato";
@@ -26,11 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const evento = await getEventoPorSlug(slug);
   if (!evento) return { title: "Evento no encontrado" };
-  return {
-    title: evento.titulo,
-    description: evento.resumen,
-    openGraph: { title: evento.titulo, description: evento.resumen },
-  };
+  return crearMetadata({
+    titulo: evento.titulo,
+    descripcion: evento.resumen,
+    ruta: `/eventos/${evento.slug}`,
+  });
 }
 
 const claseAccion =

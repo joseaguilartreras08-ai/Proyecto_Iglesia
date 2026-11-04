@@ -583,3 +583,14 @@ export function FloatingVideoPlayer() {
   if (!hidratado || ventana === "closed") return null;
   return <VentanaVideo />;
 }
+
+/**
+ * Espacio al final del pie: el video flotante no debe dejar contenido tapado sin
+ * posibilidad de hacer más scroll. Se ajusta al tamaño de la ventana y desaparece al cerrarla.
+ */
+export function EspacioVideo() {
+  const hidratado = useHidratado();
+  const { ventana } = useVideoPlayer();
+  if (!hidratado || ventana === "closed") return null;
+  return <div aria-hidden className={ventana === "open" ? "h-44 md:h-68" : "h-16 md:h-20"} />;
+}

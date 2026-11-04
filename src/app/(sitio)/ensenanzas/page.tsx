@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -9,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { Select } from "@/components/ui/Select";
 import {
   ENSENANZAS_POR_PAGINA,
@@ -19,10 +19,11 @@ import {
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Enseñanzas",
-  description: "Mensajes en video y audio de C.I.L.M. Hechos, por predicador y por tema.",
-};
+export const metadata = crearMetadata({
+  titulo: "Enseñanzas",
+  descripcion: "Mensajes en video y audio de C.I.L.M. Hechos, por predicador y por tema.",
+  ruta: "/ensenanzas",
+});
 
 type ParametrosUrl = Promise<Record<string, string | string[] | undefined>>;
 

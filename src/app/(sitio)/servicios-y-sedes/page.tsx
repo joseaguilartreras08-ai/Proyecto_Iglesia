@@ -1,5 +1,4 @@
 import { MapPin, Phone } from "lucide-react";
-import type { Metadata } from "next";
 import { BotonesComoLlegar } from "@/components/secciones/BotonesComoLlegar";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { MapaSede } from "@/components/secciones/MapaSede";
@@ -9,15 +8,17 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { IconoWhatsApp } from "@/components/ui/IconosMarca";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getSedes } from "@/lib/data";
 import { whatsappHref } from "@/lib/enlaces";
 import { hora12, nombreDia, ordenDias } from "@/lib/formato";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Servicios y sedes",
-  description: "Días y horas de reunión, direcciones y cómo llegar a cada sede de C.I.L.M. Hechos.",
-};
+export const metadata = crearMetadata({
+  titulo: "Servicios y sedes",
+  descripcion: "Días y horas de reunión, direcciones y cómo llegar a cada sede de C.I.L.M. Hechos.",
+  ruta: "/servicios-y-sedes",
+});
 
 export default async function ServiciosYSedesPage() {
   const sedes = await getSedes();

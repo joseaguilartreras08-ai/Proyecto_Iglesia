@@ -1,5 +1,4 @@
 import { Mail, Phone } from "lucide-react";
-import type { Metadata } from "next";
 import { FormularioContacto } from "@/components/formularios/FormularioContacto";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { MapaSede } from "@/components/secciones/MapaSede";
@@ -8,14 +7,16 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { IconoWhatsApp } from "@/components/ui/IconosMarca";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getSedes } from "@/lib/data";
 import { urlConfigurada, whatsappHref } from "@/lib/enlaces";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description: "Escríbele a C.I.L.M. Hechos: formulario, teléfono, correo, WhatsApp y redes.",
-};
+export const metadata = crearMetadata({
+  titulo: "Contacto",
+  descripcion: "Escríbele a C.I.L.M. Hechos: formulario, teléfono, correo, WhatsApp y redes.",
+  ruta: "/contacto",
+});
 
 export default async function ContactoPage() {
   const sedes = await getSedes();

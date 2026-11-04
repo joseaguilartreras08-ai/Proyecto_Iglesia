@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -8,13 +7,15 @@ import { PestanasGaleria } from "@/components/secciones/PestanasGaleria";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getGaleria, getNoticias, getTestimonios } from "@/lib/data";
 import { fechaCorta } from "@/lib/formato";
 
-export const metadata: Metadata = {
-  title: "Galería y noticias",
-  description: "Fotos, testimonios y noticias de C.I.L.M. Hechos.",
-};
+export const metadata = crearMetadata({
+  titulo: "Galería y noticias",
+  descripcion: "Fotos, testimonios y noticias de C.I.L.M. Hechos.",
+  ruta: "/galeria",
+});
 
 type ParametrosUrl = Promise<Record<string, string | string[] | undefined>>;
 

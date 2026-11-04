@@ -1,5 +1,4 @@
 import { Cross, Droplets, Footprints } from "lucide-react";
-import type { Metadata } from "next";
 import { FormularioOracion } from "@/components/formularios/FormularioOracion";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Button } from "@/components/ui/Button";
@@ -7,13 +6,15 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/enlaces";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Oración y siguiente paso",
-  description: "Envía tu petición de oración y da tu siguiente paso en la fe con C.I.L.M. Hechos.",
-};
+export const metadata = crearMetadata({
+  titulo: "Oración y siguiente paso",
+  descripcion: "Envía tu petición de oración y da tu siguiente paso en la fe con C.I.L.M. Hechos.",
+  ruta: "/oracion",
+});
 
 const pasos = [
   {

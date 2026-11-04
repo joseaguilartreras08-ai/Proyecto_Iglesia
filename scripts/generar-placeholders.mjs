@@ -124,4 +124,17 @@ escribir(
 </svg>\n`,
 );
 
+escribir(
+  "public/placeholders/og-base.svg",
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs><radialGradient id="r" cx="50%" cy="15%" r="80%"><stop offset="0" stop-color="${c.oroTexto}"/><stop offset="1" stop-color="${c.negro}"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="url(#r)"/>
+  <g transform="translate(450 20) scale(1.5)">${emblema(c.oro, c.ambar)}</g>
+  <text x="600" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="84" font-weight="600" fill="${c.oro}">C.I.L.M. Hechos</text>
+  <text x="600" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="${c.blanco}">Centro Internacional de Liberación y Milagros</text>
+  <text x="600" y="512" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="${c.blanco}">Casa Hechos</text>
+</svg>
+`,
+);
+
 console.log("Recursos provisionales generados.");

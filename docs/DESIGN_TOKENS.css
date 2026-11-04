@@ -25,6 +25,7 @@
   --color-bronce-texto: #8c5523; /* Texto secundario cálido sobre fondo claro (6.1:1) */
   --color-gris-texto: #3d3d3d;   /* Párrafos sobre fondo claro */
   --color-negro-suave: #111111;  /* Tarjetas sobre fondo negro */
+  --color-rojo-en-vivo: #c8102e; /* Solo el punto animado del botón EN VIVO, que piden las reglas de abajo */
 
   /* ---------- Tipografía (PROVISIONAL hasta confirmar la del logo, punto abierto n.º 2) ---------- */
   /* Se cargan con next/font en layout.tsx y se exponen como --font-titulos-src / --font-texto-src */

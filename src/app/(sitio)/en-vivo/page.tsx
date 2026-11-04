@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { CuentaRegresiva } from "@/components/secciones/CuentaRegresiva";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { YouTubeFacade } from "@/components/secciones/YouTubeFacade";
@@ -6,13 +5,15 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getSedes, getTodasLasEnsenanzas } from "@/lib/data";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "En vivo",
-  description: "Conéctate a la transmisión de los servicios de C.I.L.M. Hechos.",
-};
+export const metadata = crearMetadata({
+  titulo: "En vivo",
+  descripcion: "Conéctate a la transmisión de los servicios de C.I.L.M. Hechos.",
+  ruta: "/en-vivo",
+});
 
 const miniaturaTransmision = {
   url: "/video/hero-poster.webp",

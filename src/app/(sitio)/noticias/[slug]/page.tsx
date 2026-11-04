@@ -8,6 +8,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { getNoticiaPorSlug, getNoticias } from "@/lib/data";
 import { fechaLarga } from "@/lib/formato";
+import { crearMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,11 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const noticia = await getNoticiaPorSlug(slug);
   if (!noticia) return { title: "Noticia no encontrada" };
-  return {
-    title: noticia.titulo,
-    description: noticia.resumen,
-    openGraph: { title: noticia.titulo, description: noticia.resumen, type: "article" },
-  };
+  return crearMetadata({
+    titulo: noticia.titulo,
+    descripcion: noticia.resumen,
+    ruta: `/noticias/${noticia.slug}`,
+    tipo: "article",
+  });
 }
 
 export default async function NoticiaPage({ params }: Props) {

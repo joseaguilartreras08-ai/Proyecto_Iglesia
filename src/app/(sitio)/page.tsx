@@ -18,6 +18,9 @@ import {
   getTestimonios,
   getUltimaEnsenanza,
 } from "@/lib/data";
+import { crearMetadata, jsonLdIglesia } from "@/lib/seo";
+
+export const metadata = crearMetadata({ ruta: "/" });
 
 export default async function InicioPage() {
   const ahora = await getAhora();
@@ -32,6 +35,13 @@ export default async function InicioPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Se escapa "<" para que el contenido no pueda cerrar la etiqueta <script>.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLdIglesia(sedes)).replace(/</g, "\\u003c"),
+        }}
+      />
       <HeroPortada />
       <AccesosRapidos />
       <ProximosServicios sedes={sedes} />

@@ -1,16 +1,17 @@
 import { ChevronDown } from "lucide-react";
-import type { Metadata } from "next";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { TarjetaEvento, lugarDeEvento } from "@/components/secciones/TarjetaEvento";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { crearMetadata } from "@/lib/seo";
 import { getAhora, getEventos, getSedes } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Eventos",
-  description: "Próximos eventos de C.I.L.M. Hechos: fecha, hora, lugar y detalle.",
-};
+export const metadata = crearMetadata({
+  titulo: "Eventos",
+  descripcion: "Próximos eventos de C.I.L.M. Hechos: fecha, hora, lugar y detalle.",
+  ruta: "/eventos",
+});
 
 export default async function EventosPage() {
   const ahora = new Date(await getAhora());

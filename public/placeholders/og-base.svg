@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs><radialGradient id="r" cx="50%" cy="15%" r="80%"><stop offset="0" stop-color="#7a5c0f"/><stop offset="1" stop-color="#000000"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="url(#r)"/>
+  <g transform="translate(450 20) scale(1.5)">
+  <g fill="none" stroke="#daa520" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="112" r="56"/>
+    <ellipse cx="100" cy="112" rx="24" ry="56"/>
+    <path d="M44 112h112M51 86h98M51 138h98"/>
+    <path d="M100 74c-8-16-30-26-62-26 6 20 18 34 38 40M100 74c8-16 30-26 62-26-6 20-18 34-38 40" stroke="#ffbf00"/>
+    <path d="M100 74c-6-14-4-28 0-44 4 16 6 30 0 44Z" fill="#ffbf00" stroke="#ffbf00"/>
+  </g>
+  <path d="M52 168v-16h12v-12h10v18h10v-26h14v18h10v-10h14v20h10v-10h14v18Z" fill="#ffbf00"/></g>
+  <text x="600" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="84" font-weight="600" fill="#daa520">C.I.L.M. Hechos</text>
+  <text x="600" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#ffffff">Centro Internacional de Liberación y Milagros</text>
+  <text x="600" y="512" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#ffffff">Casa Hechos</text>
+</svg>
