@@ -45,3 +45,41 @@ Si el video tiene audio y se va a poder activar, quita el `-an` y agrega `-c:a a
 ## Fotografías
 - Mínimo 2000 px en el lado mayor, sin filtros ajenos a la paleta y con el mismo tratamiento de luz.
 - Se suben en JPG de alta calidad; el sitio las convierte a WebP automáticamente.
+
+## Marcadores que hoy están en el sitio
+Todo lo que aparece entre corchetes en pantalla está pendiente. Se cambia aquí:
+
+| Marcador | Dónde se cambia |
+|---|---|
+| `[Mensaje principal de bienvenida]`, `[Subtítulo de la portada]` | `src/lib/site-config.ts` (`bienvenida`) |
+| `[Teléfono WhatsApp]`, `[Teléfono]`, `[Correo de contacto]` | `src/lib/site-config.ts` (`contacto`) |
+| `[URL Facebook]`, `[URL Instagram]`, `[URL YouTube]`, `[URL TikTok]` | `src/lib/site-config.ts` (`redes`) |
+| `[Versículo por definir]`, `[Banco]`, `[Tipo de cuenta]`, `[Número de cuenta]`, `[Titular]`, `[Enlace al medio de pago]` | `src/lib/site-config.ts` (`ofrendas`) |
+| `[Plataforma de transmisión]`, ID del último servicio grabado | `src/lib/site-config.ts` (`enVivo`) |
+| Nombres, direcciones, ciudades, coordenadas (hoy 0,0), teléfonos, WhatsApp y horarios de las sedes | `src/lib/data/mock/sedes.ts` |
+| `[Nombre del pastor]`, `[Cargo]`, reseña y foto | `src/lib/data/mock/pastores.ts` |
+| Eventos de ejemplo | `src/lib/data/mock/eventos.ts` |
+| Mensajes, `[Predicador]`, `[Tema]`, `[Pasaje bíblico]` e ID de YouTube | `src/lib/data/mock/ensenanzas.ts` |
+| Noticias, testimonios, fotos y `[Equipo de servicio]` | `src/lib/data/mock/contenido.ts` |
+| `[Visión]`, `[Misión]`, historia (`[Año]`) y `[Valor]` | `src/app/(sitio)/quienes-somos/page.tsx` |
+| `[Dirección del responsable]`, `[NIT]`, finalidades, procedimiento y vigencia | `src/app/(sitio)/politica-de-datos/page.tsx` |
+
+## Recursos provisionales que hay que reemplazar
+No son material oficial. Los genera `scripts/generar-placeholders.mjs`.
+
+- [ ] `public/brand/logo-oscuro.svg`, `logo-claro.svg`, `emblema-oscuro.svg`, `emblema-claro.svg` y `src/app/icon.svg`: logo y favicon de ejemplo
+- [ ] `public/video/*`: video de ejemplo de 15 s, póster y subtítulos, marcados como "VIDEO DE EJEMPLO"
+- [ ] `src/app/opengraph-image.png`: imagen que se ve al compartir el sitio (1200×630)
+- [ ] `public/placeholders/*`: fotos de eventos, mensajes, noticias, galería y pastores
+
+## Textos redactados por el equipo de desarrollo, para aprobar
+No son datos de la iglesia, pero hablan en su nombre. Conviene que los revise alguien del equipo:
+
+- [ ] Bloque "¿Eres nuevo?" de la portada: dice que alguien recibe al visitante y que al final del servicio hay acompañamiento (`src/components/secciones/portada.tsx`)
+- [ ] Bloque "Siguiente paso" de oración, incluidos los mensajes prellenados de WhatsApp (`src/app/(sitio)/oracion/page.tsx`)
+- [ ] Mensajes de confirmación de los formularios (`src/components/formularios/`)
+- [ ] Descripción general del sitio para buscadores (`src/lib/site-config.ts`, `descripcion`)
+
+## Decisiones técnicas pendientes
+- [ ] Dominio definitivo: se define con la variable `NEXT_PUBLIC_SITE_URL` al publicar. Sin ella, el sitemap, el JSON-LD y los enlaces para compartir apuntan a `localhost`.
+- [ ] Color exacto del punto de "EN VIVO": `DESIGN_TOKENS.css` pide un punto rojo pero la paleta no trae rojo, así que se agregó el token `rojo-en-vivo` (#C8102E), solo para ese punto.
