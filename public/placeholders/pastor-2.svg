@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#cd7f32"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="400" cy="400" r="150" fill="#ffbf00" opacity=".55"/>
+  <path d="M130 1000c0-230 120-380 270-380s270 150 270 380Z" fill="#ffbf00" opacity=".55"/>
+  <text x="400" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#ffffff">Foto pendiente</text>
+</svg>

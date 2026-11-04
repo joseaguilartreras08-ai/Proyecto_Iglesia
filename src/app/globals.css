@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de diseño: copia de docs/DESIGN_TOKENS.css (RNF-08).
+ * Las líneas `initial` eliminan la paleta y las fuentes por defecto de Tailwind:
+ * una clase como `text-red-500` o `font-sans` ni siquiera se genera.
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+
+  /* ---------- Paleta oficial ---------- */
+  --color-oro: #daa520;
+  --color-ambar: #ffbf00;
+  --color-amarillo: #ffe600;
+  --color-negro: #000000;
+  --color-bronce: #cd7f32;
+  --color-blanco: #ffffff;
+  --color-lila: #5c5fd9;
+  --color-lila-claro: #a9abf5;
+  --color-lila-suave: #e8e9fc;
+
+  /* ---------- Derivados para cumplir WCAG AA (no son colores nuevos de marca) ---------- */
+  --color-oro-texto: #7a5c0f;
+  --color-lila-texto: #4447b8;
+  --color-bronce-texto: #8c5523;
+  --color-gris-texto: #3d3d3d;
+  --color-negro-suave: #111111;
+  /* Solo para el punto animado del botón EN VIVO, que pide DESIGN_TOKENS.css. */
+  --color-rojo-en-vivo: #c8102e;
+
+  /* ---------- Tipografía (provisional, punto abierto n.º 2; ver src/lib/fonts.ts) ---------- */
+  --font-titulos: var(--font-titulos-src), "Cormorant Garamond", Georgia, serif;
+  --font-texto: var(--font-texto-src), "Inter", system-ui, sans-serif;
+
+  /* ---------- Forma y profundidad ---------- */
+  --radius-tarjeta: 1rem;
+  --radius-boton: 999px;
+  --shadow-calida: 0 10px 30px -10px rgb(205 127 50 / 0.35);
+  --shadow-video: 0 20px 50px -12px rgb(0 0 0 / 0.6);
+
+  /* ---------- Movimiento ---------- */
+  --animate-entrada-video: entrada-video 250ms ease-out both;
+
+  @keyframes entrada-video {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* `oscuro:` aplica dentro de cualquier bloque con fondo negro (clase tema-oscuro). */
+@custom-variant oscuro (&:where(.tema-oscuro, .tema-oscuro *));
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-blanco);
+    color: var(--color-gris-texto);
+    font-family: var(--font-texto);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-titulos);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  /* Foco visible: lila-texto sobre fondo claro, amarillo sobre negro (DESIGN_TOKENS.css). */
+  :focus-visible {
+    outline: 2px solid var(--color-lila-texto);
+    outline-offset: 2px;
+  }
+  .tema-oscuro :focus-visible,
+  .tema-oscuro:focus-visible {
+    outline-color: var(--color-amarillo);
+  }
+
+  dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Textura dorada sutil de la portada: solo CSS, sin imágenes pesadas. */
+  .fondo-portada {
+    background-color: var(--color-negro);
+    background-image:
+      radial-gradient(
+        60rem 34rem at 50% -8%,
+        color-mix(in srgb, var(--color-oro) 34%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        26rem 26rem at 90% 88%,
+        color-mix(in srgb, var(--color-bronce) 20%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        26rem 26rem at 6% 72%,
+        color-mix(in srgb, var(--color-lila) 18%, transparent),
+        transparent 70%
+      ),
+      repeating-linear-gradient(
+        115deg,
+        color-mix(in srgb, var(--color-oro) 5%, transparent) 0 1px,
+        transparent 1px 22px
+      );
+  }
+
+  /* Texto largo: párrafos de páginas de lectura. */
+  .texto-lectura > * + * {
+    margin-top: 1rem;
+  }
+  .texto-lectura h2 {
+    margin-top: 2.25rem;
+    color: var(--color-negro);
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+  .texto-lectura ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .enlace {
+    color: var(--color-lila-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .enlace:hover {
+    color: var(--color-negro);
+  }
+  .tema-oscuro .enlace {
+    color: var(--color-lila-claro);
+  }
+  .tema-oscuro .enlace:hover {
+    color: var(--color-amarillo);
+  }
+}

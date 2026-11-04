@@ -1,0 +1,69 @@
+/*
+ * Tokens de diseño — C.I.L.M. Hechos
+ * Fuente: Documento de Requerimientos v1.0, sección 2 (Identidad visual).
+ * Copiar dentro de src/app/globals.css después de `@import "tailwindcss";`
+ *
+ * Tailwind v4 genera utilidades a partir de estas variables:
+ *   bg-oro, text-oro-texto, border-bronce, bg-lila-suave, font-titulos, etc.
+ */
+
+@theme {
+  /* ---------- Paleta oficial ---------- */
+  --color-oro: #daa520;          /* Oro metálico: marca, títulos sobre negro, líneas, detalles */
+  --color-ambar: #ffbf00;        /* Ámbar cálido: botones y llamados a la acción */
+  --color-amarillo: #ffe600;     /* Amarillo brillante: acentos puntuales, estado activo. Con moderación */
+  --color-negro: #000000;        /* Negro profundo: portada, video, fondos oscuros */
+  --color-bronce: #cd7f32;       /* Bronce oscuro: bordes, íconos, sombras cálidas */
+  --color-blanco: #ffffff;       /* Fondos de lectura, tarjetas, texto sobre negro */
+  --color-lila: #5c5fd9;         /* Lila base (aprox., por medir en la foto): acentos, botones secundarios */
+  --color-lila-claro: #a9abf5;   /* Lila claro: bordes, decoraciones, texto sobre negro */
+  --color-lila-suave: #e8e9fc;   /* Fondo suave de secciones, tarjetas y formularios */
+
+  /* ---------- Derivados para cumplir WCAG AA (no son colores nuevos de marca) ---------- */
+  --color-oro-texto: #7a5c0f;    /* Texto "dorado" sobre blanco (6.2:1) o lila suave (5.2:1) */
+  --color-lila-texto: #4447b8;   /* Texto lila sobre lila suave (6.2:1) o blanco (7.4:1) */
+  --color-bronce-texto: #8c5523; /* Texto secundario cálido sobre fondo claro (6.1:1) */
+  --color-gris-texto: #3d3d3d;   /* Párrafos sobre fondo claro */
+  --color-negro-suave: #111111;  /* Tarjetas sobre fondo negro */
+
+  /* ---------- Tipografía (PROVISIONAL hasta confirmar la del logo, punto abierto n.º 2) ---------- */
+  /* Se cargan con next/font en layout.tsx y se exponen como --font-titulos-src / --font-texto-src */
+  --font-titulos: var(--font-titulos-src), "Cormorant Garamond", Georgia, serif;
+  --font-texto: var(--font-texto-src), "Inter", system-ui, sans-serif;
+
+  /* ---------- Forma y profundidad ---------- */
+  --radius-tarjeta: 1rem;
+  --radius-boton: 999px;
+  --shadow-calida: 0 10px 30px -10px rgb(205 127 50 / 0.35); /* sombra bronce */
+  --shadow-video: 0 20px 50px -12px rgb(0 0 0 / 0.6);
+}
+
+/*
+ * TABLA DE CONTRASTE (medida, WCAG 2.1) — AA texto normal ≥ 4.5, texto grande ≥ 3.0
+ *
+ * Combinación                          Ratio   Uso permitido
+ * -----------------------------------  ------  -----------------------------------------
+ * oro sobre negro                       9.4    ✔ títulos y texto
+ * ámbar sobre negro                    12.7    ✔ todo
+ * amarillo sobre negro                 16.6    ✔ todo (acentos)
+ * bronce sobre negro                    6.7    ✔ todo
+ * lila-claro sobre negro                9.8    ✔ todo
+ * blanco sobre negro                   21.0    ✔ todo
+ * negro sobre ámbar (botón primario)   12.7    ✔ botón principal
+ * blanco sobre lila (botón secundario)  5.1    ✔ botón secundario
+ * lila sobre blanco                     5.1    ✔ texto y enlaces
+ * lila sobre lila-suave                 4.3    ✘ texto normal → usar lila-texto
+ * oro-texto sobre blanco                6.2    ✔ todo
+ * oro-texto sobre lila-suave            5.2    ✔ todo
+ * bronce sobre blanco                   3.1    solo texto grande (≥ 24px) o íconos
+ * oro sobre blanco                      2.2    ✘ nunca como texto; solo líneas y adornos
+ * ámbar sobre blanco                    1.7    ✘ nunca como texto
+ * amarillo sobre blanco                 1.3    ✘ nunca como texto
+ *
+ * REGLAS
+ * - Portada y reproductor: bg-negro con text-blanco / text-oro.
+ * - Secciones de lectura, eventos y formularios: bg-blanco o bg-lila-suave.
+ * - Botón primario: bg-ambar text-negro. Botón "EN VIVO": bg-ambar text-negro con punto rojo animado
+ *   (respetar prefers-reduced-motion). Botón secundario: bg-lila text-blanco.
+ * - Foco visible: outline 2px amarillo sobre negro; outline 2px lila-texto sobre fondo claro.
+ */

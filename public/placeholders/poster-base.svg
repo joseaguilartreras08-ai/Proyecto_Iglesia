@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><radialGradient id="r" cx="50%" cy="20%" r="75%"><stop offset="0" stop-color="#7a5c0f"/><stop offset="1" stop-color="#000000"/></radialGradient></defs>
+  <rect width="1280" height="720" fill="url(#r)"/>
+  <g transform="translate(430 40) scale(2)">
+  <g fill="none" stroke="#daa520" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="112" r="56"/>
+    <ellipse cx="100" cy="112" rx="24" ry="56"/>
+    <path d="M44 112h112M51 86h98M51 138h98"/>
+    <path d="M100 74c-8-16-30-26-62-26 6 20 18 34 38 40M100 74c8-16 30-26 62-26-6 20-18 34-38 40" stroke="#ffbf00"/>
+    <path d="M100 74c-6-14-4-28 0-44 4 16 6 30 0 44Z" fill="#ffbf00" stroke="#ffbf00"/>
+  </g>
+  <path d="M52 168v-16h12v-12h10v18h10v-26h14v18h10v-10h14v20h10v-10h14v18Z" fill="#ffbf00"/></g>
+  <text x="640" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="84" font-weight="600" fill="#daa520">C.I.L.M. Hechos</text>
+  <text x="640" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#ffffff">[Mensaje principal de bienvenida]</text>
+  <text x="640" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="3" fill="#a9abf5">VIDEO DE EJEMPLO</text>
+</svg>
