@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
-import { FormularioBoletin } from "@/components/formularios/FormularioBoletin";
+import { BoletinDiferido } from "@/components/formularios/BoletinDiferido";
 import {
   IconoFacebook,
   IconoInstagram,
@@ -125,7 +125,7 @@ export async function Footer() {
         <div>
           <TituloColumna>Boletín</TituloColumna>
           <p className="mb-4 text-sm">Recibe por correo enseñanzas, noticias y eventos.</p>
-          <FormularioBoletin />
+          <BoletinDiferido />
         </div>
       </Container>
 

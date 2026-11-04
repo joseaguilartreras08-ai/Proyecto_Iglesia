@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FormularioBoletin } from "@/components/formularios/FormularioBoletin";
+import { BoletinDiferido } from "@/components/formularios/BoletinDiferido";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -322,7 +322,7 @@ export function BoletinPortada() {
           <p className="mt-6">Déjanos tu correo y te contamos lo que viene en la iglesia.</p>
         </div>
         <Card className="p-6">
-          <FormularioBoletin />
+          <BoletinDiferido />
         </Card>
       </Container>
     </Section>

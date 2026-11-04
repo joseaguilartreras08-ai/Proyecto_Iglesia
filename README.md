@@ -120,7 +120,16 @@ No hay pruebas automatizadas en el repositorio. Durante el desarrollo se probó 
 - Contraste medido en todas las rutas.
 - Ausencia de desborde horizontal en 360, 768 y 1440 px.
 
-**Sin probar todavía:** Firefox, Edge, Safari y iOS (RNF-03), lectores de pantalla reales, Lighthouse, YouTube y Google Maps con datos reales, y los pesos de RM-04 con el video definitivo.
+**Velocidad (RNF-01), aún sin confirmar.** Medida con el servidor local, en un equipo de desarrollo lento, con 360 px y caché vacía:
+
+| Condición | Primera pintura | Mayor elemento visible (LCP) |
+|---|---|---|
+| Slow 4G, sin freno de CPU | 0,9 a 1,7 s | 1,8 a 2,4 s |
+| Slow 4G y CPU ×4, solo portada (2 corridas) | 1,8 y 4,3 s | 4,3 y 10,1 s |
+
+Las medidas varían bastante entre corridas. El LCP de la portada suele ser el póster del reproductor, que aparece después de hidratar; el contenido ya está visible antes. Hay que confirmarlo con Lighthouse en el servidor definitivo y en un celular real. Si la portada sigue por encima de 3 s, lo primero que hay que revisar es cuánto tarda en aparecer el reproductor.
+
+**Sin probar todavía:** Firefox, Edge, Safari y iOS (RNF-03), lectores de pantalla reales, Lighthouse, YouTube y Google Maps con datos reales (solo se comprobó que se generen los enlaces y los iframes correctos, con datos falsos), y los pesos de RM-04 con el video definitivo.
 
 ## Materiales pendientes de la iglesia
 

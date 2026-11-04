@@ -1,18 +1,30 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type Pestana = { id: string; etiqueta: string; contenido: ReactNode };
 
 /** Pestañas accesibles (flechas, Inicio y Fin). La activa queda en la URL. */
-export function PestanasGaleria({ pestanas, activa }: { pestanas: Pestana[]; activa: string }) {
-  const router = useRouter();
+export function PestanasGaleria({
+  pestanas,
+  activa: activaUrl,
+}: {
+  pestanas: Pestana[];
+  activa: string;
+}) {
+  const [activa, setActiva] = useState(activaUrl);
+  const [urlPrevia, setUrlPrevia] = useState(activaUrl);
+  if (activaUrl !== urlPrevia) {
+    setUrlPrevia(activaUrl);
+    setActiva(activaUrl);
+  }
   const botones = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const elegir = (id: string, foco = false) => {
-    router.replace(`/galeria?pestana=${id}`, { scroll: false });
+    // Todo el contenido ya está en la página: cambia al instante, sin ir al servidor.
+    setActiva(id);
+    window.history.replaceState(null, "", `/galeria?pestana=${id}`);
     if (foco) botones.current[id]?.focus();
   };
 
