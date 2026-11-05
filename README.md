@@ -46,7 +46,7 @@ src/
     fonts.ts         fuentes del sitio
     types.ts         modelos de docs/MODELOS_DE_DATOS.md
 public/
-  brand/             logo (provisional)
+  brand/             logo y emblema (salen de docs/marca/)
   video/             video de bienvenida (de ejemplo)
   placeholders/      fotos provisionales
 scripts/             generador de los recursos provisionales
@@ -60,6 +60,7 @@ docs/                requerimientos, tokens y materiales pendientes
 | Nombre, bienvenida, teléfono, correo, WhatsApp, redes, cuentas de ofrendas | `src/lib/site-config.ts` |
 | Activar ofrendas en línea o en vivo | `src/lib/site-config.ts` (`modulos`) |
 | Colores | `src/app/globals.css` (`@theme`); mantén `docs/DESIGN_TOKENS.css` igual |
+| Logo, favicon e imagen para compartir | Cambia `docs/marca/logo-morado-original.png` y corre `node scripts/procesar-marca.mjs` |
 | Fuentes | `src/lib/fonts.ts`, sin tocar componentes |
 | Videos | `public/video/` y `src/lib/site-config.ts` (`videoBienvenida`, `videosPorSeccion`) |
 | Sedes, pastores, eventos, mensajes, noticias, fotos, equipos | `src/lib/data/mock/` |
@@ -124,10 +125,10 @@ No hay pruebas automatizadas en el repositorio. Durante el desarrollo se probó 
 
 | Condición | Primera pintura | Mayor elemento visible (LCP) |
 |---|---|---|
-| Slow 4G, sin freno de CPU | 0,9 a 1,7 s | 1,8 a 2,4 s |
-| Slow 4G y CPU ×4, solo portada (2 corridas) | 1,8 y 4,3 s | 4,3 y 10,1 s |
+| Slow 4G, sin freno de CPU (portada, eventos y enseñanzas) | 0,9 a 1,1 s | 0,9 a 1,7 s |
+| Slow 4G y CPU ×4, solo portada (2 corridas) | 3,4 y 3,0 s | 3,4 y 3,0 s |
 
-Las medidas varían bastante entre corridas. El LCP de la portada suele ser el póster del reproductor, que aparece después de hidratar; el contenido ya está visible antes. Hay que confirmarlo con Lighthouse en el servidor definitivo y en un celular real. Si la portada sigue por encima de 3 s, lo primero que hay que revisar es cuánto tarda en aparecer el reproductor.
+Las medidas varían bastante entre corridas. El LCP de la portada es la foto de la pared, que se precarga. Con CPU ×4 el tiempo se va sobre todo en ejecutar JavaScript, con unos 2,3 s de bloqueo. Hay que confirmarlo con Lighthouse en el servidor definitivo y en un celular real.
 
 **Sin probar todavía:** Firefox, Edge, Safari y iOS (RNF-03), lectores de pantalla reales, Lighthouse, YouTube y Google Maps con datos reales (solo se comprobó que se generen los enlaces y los iframes correctos, con datos falsos), y los pesos de RM-04 con el video definitivo.
 
@@ -135,7 +136,7 @@ Las medidas varían bastante entre corridas. El LCP de la portada suele ser el p
 
 Lista completa en [`docs/MATERIALES_PENDIENTES.md`](docs/MATERIALES_PENDIENTES.md). Lo principal:
 
-- Logo en SVG, tipografía oficial y foto para medir el lila.
+- Logo en SVG, tipografía oficial y códigos oficiales del morado y el lila.
 - Video de bienvenida en sus versiones, póster y subtítulos.
 - Mensaje de bienvenida, visión, misión, historia y valores.
 - Pastores, sedes con dirección exacta, contactos y redes.

@@ -23,33 +23,39 @@ import type { Ensenanza, Evento, Predicador, Sede, Testimonio } from "@/lib/type
 import { TarjetaEvento, lugarDeEvento } from "./TarjetaEvento";
 import { TarjetaSede } from "./TarjetaSede";
 
-/** RF-07: logo, mensaje de bienvenida y botones principales. */
+/**
+ * RF-07: logo, mensaje de bienvenida y botones principales. En móvil el logo va arriba,
+ * compacto para que los botones queden por encima del video flotante; desde tablet va a
+ * la derecha del texto.
+ */
 export function HeroPortada() {
   const { mensaje, subtitulo } = siteConfig.bienvenida;
   return (
-    // En móvil es compacta para que los botones queden por encima del video flotante.
-    <Section tono="portada" className="pt-6 pb-48 sm:py-16 md:py-24">
-      <Container className="flex flex-col items-center text-center">
+    <Section tono="portada" className="pt-6 pb-48 sm:py-12 md:py-16">
+      <Container className="flex flex-col items-center gap-5 text-center md:flex-row-reverse md:justify-between md:gap-12 md:text-left">
         <Image
-          src="/brand/logo-oscuro.svg"
+          src="/brand/logo-dorado.webp"
           alt={`Logo de ${siteConfig.nombreCorto}`}
-          width={400}
-          height={300}
+          width={800}
+          height={933}
+          sizes="(min-width: 1024px) 400px, (min-width: 768px) 38vw, 176px"
           preload
-          className="h-auto w-44 sm:w-80"
+          className="h-auto w-44 shrink-0 sm:w-56 md:w-[38%] lg:w-96"
         />
-        <h1 className="mt-4 max-w-4xl font-titulos text-4xl font-semibold text-blanco sm:mt-8 sm:text-5xl lg:text-6xl">
-          {mensaje}
-        </h1>
-        <span aria-hidden className="mt-4 block h-0.5 w-20 rounded-full bg-oro sm:mt-6" />
-        <p className="mt-4 max-w-2xl text-blanco sm:mt-6 sm:text-lg">{subtitulo}</p>
-        <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-8">
-          <Button href="/servicios-y-sedes" className="sm:min-h-13 sm:px-8">
-            Planea tu visita
-          </Button>
-          <Button href="/en-vivo" variante="secundario" className="sm:min-h-13 sm:px-8">
-            Ver en vivo
-          </Button>
+        <div className="flex flex-col items-center md:items-start">
+          <h1 className="font-titulos text-4xl font-semibold text-blanco sm:text-5xl lg:text-6xl">
+            {mensaje}
+          </h1>
+          <span aria-hidden className="mt-4 block h-0.5 w-20 rounded-full bg-oro sm:mt-6" />
+          <p className="mt-4 text-blanco sm:mt-6 sm:text-lg">{subtitulo}</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-8 md:justify-start">
+            <Button href="/servicios-y-sedes" className="sm:min-h-13 sm:px-8">
+              Planea tu visita
+            </Button>
+            <Button href="/en-vivo" variante="secundario" className="sm:min-h-13 sm:px-8">
+              Ver en vivo
+            </Button>
+          </div>
         </div>
       </Container>
     </Section>

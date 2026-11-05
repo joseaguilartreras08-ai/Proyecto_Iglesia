@@ -43,7 +43,7 @@ public/
 ## Reglas de identidad (RNF-08, no negociables)
 - Solo colores y fuentes definidos en `docs/DESIGN_TOKENS.css`. Prohibido escribir hex sueltos en componentes.
 - Oro, ámbar y amarillo **no** se usan como texto sobre fondo claro. Para texto dorado sobre fondo claro usa `oro-texto`.
-- Fondo negro con texto blanco o dorado: portada y video. Fondo blanco o lila suave: secciones de lectura, eventos y formularios.
+- Degradado de morado (`.fondo-portada`, token `morado`) con texto blanco o dorado: portada y encabezados de página. Fondo negro: header, footer y video. Fondo blanco o lila suave: secciones de lectura, eventos y formularios.
 - Amarillo brillante solo para acentos puntuales (brillos, estado activo).
 - Los títulos usan `font-titulos` (serif clásica, como el logo) y los párrafos `font-texto`. La fuente definitiva está por confirmar: cambiarla debe requerir tocar un solo archivo.
 - No copies textos, imágenes ni código de casadedios.org (solo es referencia de organización).

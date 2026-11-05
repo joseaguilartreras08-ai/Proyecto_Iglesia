@@ -1,5 +1,5 @@
 /**
- * Genera los recursos provisionales del sitio: logo, favicon y fotos SVG.
+ * Genera los recursos provisionales del sitio: póster del video y fotos SVG.
  * Todos se reemplazan cuando la iglesia entregue los originales
  * (ver docs/MATERIALES_PENDIENTES.md). Uso: node scripts/generar-placeholders.mjs
  *
@@ -32,19 +32,6 @@ function emblema(trazo, acento) {
     <path d="M100 74c-6-14-4-28 0-44 4 16 6 30 0 44Z" fill="${acento}" stroke="${acento}"/>
   </g>
   <path d="M52 168v-16h12v-12h10v18h10v-26h14v18h10v-10h14v20h10v-10h14v18Z" fill="${acento}"/>`;
-}
-
-function svgEmblema(trazo, acento) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 160 160" role="img" aria-label="Emblema provisional de C.I.L.M. Hechos">${emblema(trazo, acento)}</svg>\n`;
-}
-
-function svgLogo(trazo, acento, texto) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Logo provisional de C.I.L.M. Hechos">
-  <g transform="translate(100 0)">${emblema(trazo, acento)}</g>
-  <text x="200" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="600" letter-spacing="2" fill="${texto}">C.I.L.M. Hechos</text>
-  <text x="200" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" letter-spacing="0.8" fill="${texto}">CENTRO INTERNACIONAL DE LIBERACIÓN Y MILAGROS</text>
-  <text x="200" y="284" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="3" fill="${texto}">CASA HECHOS</text>
-</svg>\n`;
 }
 
 const fondos = [
@@ -86,17 +73,7 @@ function escribir(ruta, contenido) {
   writeFileSync(ruta, contenido, "utf8");
 }
 
-mkdirSync("public/brand", { recursive: true });
 mkdirSync("public/placeholders", { recursive: true });
-
-escribir("public/brand/logo-oscuro.svg", svgLogo(c.oro, c.ambar, c.oro));
-escribir("public/brand/logo-claro.svg", svgLogo(c.oroTexto, c.bronce, c.oroTexto));
-escribir("public/brand/emblema-oscuro.svg", svgEmblema(c.oro, c.ambar));
-escribir("public/brand/emblema-claro.svg", svgEmblema(c.oroTexto, c.bronce));
-escribir(
-  "src/app/icon.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 160 160"><rect x="20" y="20" width="160" height="160" rx="28" fill="${c.negro}"/>${emblema(c.oro, c.ambar)}</svg>\n`,
-);
 
 for (let i = 1; i <= 6; i++)
   escribir(`public/placeholders/evento-${i}.svg`, foto(1200, 750, "Imagen del evento", i));

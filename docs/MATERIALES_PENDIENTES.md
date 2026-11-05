@@ -3,9 +3,10 @@
 Mientras no lleguen, el sitio usa marcadores. Claude Code agrega aquí cada marcador nuevo que cree.
 
 ## Marca
-- [ ] Logo en **SVG** (versión para fondo oscuro y para fondo claro) y favicon
+- [x] Logo dorado sobre morado, recibido en PNG de 1066×1280 px (`docs/marca/logo-morado-original.png`). Ya está en la portada, el header, el footer, la página 404, el favicon y la imagen para compartir.
+- [ ] Logo en **SVG** (versión para fondo oscuro y para fondo claro): el PNG se ve poco nítido en tamaños pequeños como el del header y no sirve sobre fondos claros
 - [ ] Nombre de la tipografía del logo, o el archivo de la fuente con su licencia (punto abierto n.º 2)
-- [ ] Foto original de la pared lila para medir el color exacto (punto abierto n.º 3)
+- [ ] Confirmar los códigos oficiales del morado y del lila (punto abierto n.º 3). Se usó `#30016B`, medido en el fondo del logo, como `morado`; el token `lila` (`#5C5FD9`) no se cambió.
 - [ ] Decisión: "C.I.L.M. Hechos" o el nombre completo en pantallas pequeñas (punto abierto n.º 1)
 
 ## Video de bienvenida (RM-01 a RM-08)
@@ -65,11 +66,9 @@ Todo lo que aparece entre corchetes en pantalla está pendiente. Se cambia aquí
 | `[Dirección del responsable]`, `[NIT]`, finalidades, procedimiento y vigencia | `src/app/(sitio)/politica-de-datos/page.tsx` |
 
 ## Recursos provisionales que hay que reemplazar
-No son material oficial. Los genera `scripts/generar-placeholders.mjs`.
+No son material oficial. Los genera `scripts/generar-placeholders.mjs`. El logo, el favicon y la imagen para compartir sí salen del logo entregado: los genera `scripts/procesar-marca.mjs` a partir de `docs/marca/`.
 
-- [ ] `public/brand/logo-oscuro.svg`, `logo-claro.svg`, `emblema-oscuro.svg`, `emblema-claro.svg` y `src/app/icon.svg`: logo y favicon de ejemplo
-- [ ] `public/video/*`: video de ejemplo de 15 s, póster y subtítulos, marcados como "VIDEO DE EJEMPLO"
-- [ ] `src/app/opengraph-image.png`: imagen que se ve al compartir el sitio (1200×630)
+- [ ] `public/video/*`: video de ejemplo de 15 s, póster y subtítulos, marcados como "VIDEO DE EJEMPLO". Todavía muestran el emblema provisional, no el logo real.
 - [ ] `public/placeholders/*`: fotos de eventos, mensajes, noticias, galería y pastores
 
 ## Textos redactados por el equipo de desarrollo, para aprobar

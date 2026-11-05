@@ -81,6 +81,12 @@ const derivados = [
   },
   { nombre: "negro-suave", clase: "bg-negro-suave", valor: "#111111", uso: "Tarjetas sobre negro" },
   {
+    nombre: "morado",
+    clase: "bg-morado",
+    valor: "#30016B",
+    uso: "Fondo de la portada y de los encabezados",
+  },
+  {
     nombre: "rojo-en-vivo",
     clase: "bg-rojo-en-vivo",
     valor: "#C8102E",

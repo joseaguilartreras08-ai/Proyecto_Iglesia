@@ -12,7 +12,7 @@ export function Marca({ onNavigate }: { onNavigate?: () => void }) {
       className="flex min-w-0 items-center gap-2.5 text-oro hover:text-amarillo"
     >
       <Image
-        src="/brand/emblema-oscuro.svg"
+        src="/brand/emblema-dorado.webp"
         alt=""
         width={40}
         height={40}

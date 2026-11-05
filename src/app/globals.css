@@ -26,6 +26,8 @@
   --color-bronce-texto: #8c5523;
   --color-gris-texto: #3d3d3d;
   --color-negro-suave: #111111;
+  /* Fondo de la portada y de los encabezados: el morado del logo. */
+  --color-morado: #30016b;
   /* Solo para el punto animado del botón EN VIVO, que pide DESIGN_TOKENS.css. */
   --color-rojo-en-vivo: #c8102e;
 
@@ -108,30 +110,18 @@
 }
 
 @layer components {
-  /* Textura dorada sutil de la portada: solo CSS, sin imágenes pesadas. */
+  /*
+   * Degradado suave del morado del logo. El extremo claro lo limita el contraste: el texto
+   * blanco y el dorado deben cumplir AA en todo el bloque.
+   */
   .fondo-portada {
-    background-color: var(--color-negro);
-    background-image:
-      radial-gradient(
-        60rem 34rem at 50% -8%,
-        color-mix(in srgb, var(--color-oro) 34%, transparent),
-        transparent 68%
-      ),
-      radial-gradient(
-        26rem 26rem at 90% 88%,
-        color-mix(in srgb, var(--color-bronce) 20%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        26rem 26rem at 6% 72%,
-        color-mix(in srgb, var(--color-lila) 18%, transparent),
-        transparent 70%
-      ),
-      repeating-linear-gradient(
-        115deg,
-        color-mix(in srgb, var(--color-oro) 5%, transparent) 0 1px,
-        transparent 1px 22px
-      );
+    background-color: var(--color-morado);
+    background-image: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--color-morado) 70%, var(--color-lila)) 0%,
+      var(--color-morado) 55%,
+      color-mix(in srgb, var(--color-morado) 65%, var(--color-negro)) 100%
+    );
   }
 
   /* Texto largo: párrafos de páginas de lectura. */

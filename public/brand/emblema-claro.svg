@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 160 160" role="img" aria-label="Emblema provisional de C.I.L.M. Hechos">
-  <g fill="none" stroke="#7a5c0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="100" cy="112" r="56"/>
-    <ellipse cx="100" cy="112" rx="24" ry="56"/>
-    <path d="M44 112h112M51 86h98M51 138h98"/>
-    <path d="M100 74c-8-16-30-26-62-26 6 20 18 34 38 40M100 74c8-16 30-26 62-26-6 20-18 34-38 40" stroke="#cd7f32"/>
-    <path d="M100 74c-6-14-4-28 0-44 4 16 6 30 0 44Z" fill="#cd7f32" stroke="#cd7f32"/>
-  </g>
-  <path d="M52 168v-16h12v-12h10v18h10v-26h14v18h10v-10h14v20h10v-10h14v18Z" fill="#cd7f32"/></svg>

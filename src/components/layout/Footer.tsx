@@ -46,10 +46,10 @@ export async function Footer() {
       <Container className="grid gap-10 py-14 md:grid-cols-2 xl:grid-cols-4">
         <div>
           <Image
-            src="/brand/logo-oscuro.svg"
+            src="/brand/logo-dorado.webp"
             alt={`Logo de ${siteConfig.nombreCorto}`}
             width={200}
-            height={150}
+            height={233}
             className="h-auto w-44"
           />
           <p className="mt-4 text-sm">{siteConfig.nombreCompleto}</p>

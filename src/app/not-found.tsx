@@ -15,7 +15,7 @@ export default function NotFound() {
     <Section tono="portada" className="flex min-h-[70dvh] items-center">
       <Container className="flex flex-col items-center text-center">
         <Image
-          src="/brand/emblema-oscuro.svg"
+          src="/brand/emblema-dorado.webp"
           alt={`Emblema de ${siteConfig.nombreCorto}`}
           width={96}
           height={96}

@@ -32,7 +32,7 @@ En móvil: menú hamburguesa a pantalla completa sobre fondo negro, con "EN VIVO
 | `not-found` | — | 404 con la marca y enlaces útiles |
 
 ## Página principal (`/`), de arriba hacia abajo
-1. **Portada** (fondo negro): logo grande, frase de bienvenida "[Mensaje principal de bienvenida]", subtítulo, botones "Planea tu visita" (primario) y "Ver en vivo" (secundario). Fondo con degradado oscuro y textura dorada sutil (CSS, sin imágenes pesadas). El video flotante aparece encima.
+1. **Portada** (degradado de morado, solo CSS): logo grande, frase de bienvenida "[Mensaje principal de bienvenida]", subtítulo, botones "Planea tu visita" (primario) y "Ver en vivo" (secundario). El video flotante aparece encima.
 2. **Accesos rápidos**: 4 a 6 tarjetas con ícono: Horarios, Eventos, Enseñanzas, Oración, Ofrendas, Voluntariado.
 3. **Próximos servicios**: horarios de esta semana (RF-08).
 4. **Próximos eventos**: 3 tarjetas y "Ver todos" (RF-08).

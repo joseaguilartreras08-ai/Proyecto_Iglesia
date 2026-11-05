@@ -51,7 +51,7 @@ export function jsonLdIglesia(sedes: { direccion: string; ciudad: string }[]) {
     name: nombreCompleto,
     alternateName: nombreCorto,
     url,
-    logo: `${url}/brand/logo-oscuro.svg`,
+    logo: `${url}/brand/logo-dorado.webp`,
     description: descripcion,
     ...(esMarcador(contacto.telefono) ? {} : { telephone: contacto.telefono }),
     ...(esMarcador(contacto.correo) ? {} : { email: contacto.correo }),

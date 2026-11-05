@@ -395,7 +395,7 @@ function VentanaVideo() {
           className="flex cursor-grab touch-none items-center justify-between gap-1 rounded-t-tarjeta px-1.5 py-0.5 select-none focus-visible:outline-offset-[-2px] active:cursor-grabbing"
         >
           <Image
-            src="/brand/emblema-oscuro.svg"
+            src="/brand/emblema-dorado.webp"
             alt=""
             width={20}
             height={20}
