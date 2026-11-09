@@ -111,16 +111,16 @@
 
 @layer components {
   /*
-   * Degradado suave del morado del logo. El extremo claro lo limita el contraste: el texto
-   * blanco y el dorado deben cumplir AA en todo el bloque.
+   * Degradado claro del morado del logo, sin negro. El extremo claro lo limita el contraste:
+   * el texto dorado baja de 4,5:1 (AA) con menos de 60 % de morado.
    */
   .fondo-portada {
     background-color: var(--color-morado);
     background-image: linear-gradient(
       150deg,
-      color-mix(in srgb, var(--color-morado) 70%, var(--color-lila)) 0%,
-      var(--color-morado) 55%,
-      color-mix(in srgb, var(--color-morado) 65%, var(--color-negro)) 100%
+      color-mix(in srgb, var(--color-morado) 60%, var(--color-lila)) 0%,
+      color-mix(in srgb, var(--color-morado) 72%, var(--color-lila)) 50%,
+      var(--color-morado) 100%
     );
   }
 
