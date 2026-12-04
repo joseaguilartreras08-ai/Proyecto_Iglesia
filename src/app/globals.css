@@ -9,25 +9,32 @@
   --color-*: initial;
   --font-*: initial;
 
-  /* ---------- Paleta oficial ---------- */
-  --color-oro: #daa520;
-  --color-ambar: #ffbf00;
-  --color-amarillo: #ffe600;
+  /* ---------- Paleta oficial (manual de marca C.I.L.M. Hechos) ---------- */
+  --color-oro: #ffd95a; /* Dorado claro: marca, títulos y líneas sobre fondo oscuro */
+  --color-ambar: #f2c230; /* Amarillo oscuro: botones y llamados a la acción */
+  --color-amarillo: #ffe680; /* Amarillo claro: acentos puntuales y estado activo */
   --color-negro: #000000;
-  --color-bronce: #cd7f32;
+  --color-bronce: #b8860b; /* Dorado oscuro: bordes, íconos y sombras cálidas */
   --color-blanco: #ffffff;
-  --color-lila: #5c5fd9;
-  --color-lila-claro: #a9abf5;
-  --color-lila-suave: #e8e9fc;
+  --color-lila: #8e44ad; /* Morado claro: acentos y botones secundarios */
+  --color-lila-claro: #c9a0dc; /* Derivado claro del morado: texto sobre fondo oscuro */
+  --color-lila-suave: #f3e9f7; /* Derivado suave: fondo de secciones y formularios */
+  --color-gris-neutro: #f0f0f0; /* Gris neutro: fondos y bordes sutiles */
+  --color-fucsia: #e20a9b; /* Fucsia oscuro: ministerios y comunicaciones */
+  --color-fucsia-claro: #ff8ad4;
+  --color-petroleo: #00566b; /* Azul petróleo oscuro: ministerios */
+  --color-petroleo-claro: #67bbcb;
+  --color-naranja: #fc4c19; /* Naranja oscuro: acentos puntuales */
+  --color-naranja-claro: #ffa56b;
 
   /* ---------- Derivados para cumplir WCAG AA (no son colores nuevos de marca) ---------- */
   --color-oro-texto: #7a5c0f;
-  --color-lila-texto: #4447b8;
+  --color-lila-texto: #6d2e8c;
   --color-bronce-texto: #8c5523;
-  --color-gris-texto: #3d3d3d;
+  --color-gris-texto: #424242; /* Gris oscuro oficial */
   --color-negro-suave: #111111;
-  /* Fondo de la portada y de los encabezados: el morado del logo. */
-  --color-morado: #30016b;
+  /* Fondo de la portada y de los encabezados: el morado institucional #450156. */
+  --color-morado: #450156;
   /* Solo para el punto animado del botón EN VIVO, que pide DESIGN_TOKENS.css. */
   --color-rojo-en-vivo: #c8102e;
 
@@ -38,7 +45,7 @@
   /* ---------- Forma y profundidad ---------- */
   --radius-tarjeta: 1rem;
   --radius-boton: 999px;
-  --shadow-calida: 0 10px 30px -10px rgb(205 127 50 / 0.35);
+  --shadow-calida: 0 10px 30px -10px rgb(184 134 11 / 0.35);
   --shadow-video: 0 20px 50px -12px rgb(0 0 0 / 0.6);
 
   /* ---------- Movimiento ---------- */

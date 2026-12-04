@@ -8,6 +8,7 @@ const rutasFijas = [
   "/servicios-y-sedes",
   "/eventos",
   "/ensenanzas",
+  "/libros",
   "/oracion",
   "/ofrendas",
   "/contacto",

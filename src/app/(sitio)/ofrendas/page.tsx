@@ -1,4 +1,5 @@
-import { Landmark } from "lucide-react";
+import { Banknote, Gift, Landmark } from "lucide-react";
+import Image from "next/image";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -10,8 +11,8 @@ import { urlConfigurada } from "@/lib/enlaces";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = crearMetadata({
-  titulo: "Ofrendas",
-  descripcion: "Información para ofrendar y apoyar la obra de C.I.L.M. Hechos.",
+  titulo: "Ofrendas y donaciones",
+  descripcion: "Información para ofrendar y donar a la obra de C.I.L.M. Hechos.",
   ruta: "/ofrendas",
 });
 
@@ -20,10 +21,72 @@ export default function OfrendasPage() {
   const pagoEnLinea = siteConfig.modulos.ofrendasEnLinea && urlConfigurada(enlacePago);
   return (
     <>
-      <EncabezadoPagina antetitulo="Generosidad" titulo="Ofrendas">
+      <EncabezadoPagina antetitulo="Generosidad" titulo="Ofrendas y donaciones">
         <p className="font-titulos text-2xl">{versiculo}</p>
       </EncabezadoPagina>
-      <Section tono="lila">
+
+      <Section>
+        <Container angosto>
+          <Image
+            src="/img/ofrendas/versiculo-isaias.webp"
+            alt="Versículo de Isaías sobre la ofrenda"
+            width={1600}
+            height={900}
+            className="mb-10 w-full rounded-tarjeta"
+          />
+          <Heading antetitulo="Donaciones">¿Cómo quieres donar?</Heading>
+          <ul className="mt-8 grid gap-4">
+            <li>
+              <Card className="flex gap-4 p-6">
+                <Gift aria-hidden className="mt-1 size-7 shrink-0 text-bronce" />
+                <div>
+                  <h3 className="font-semibold text-negro">En línea</h3>
+                  <p className="mt-1">Dona desde donde estés, con tarjeta o transferencia.</p>
+                  <div className="mt-3">
+                    {pagoEnLinea ? (
+                      <Button href={enlacePago} externo tamano="sm">
+                        Donar en línea
+                      </Button>
+                    ) : (
+                      <p className="text-sm text-bronce-texto">[Enlace de donación pendiente]</p>
+                    )}
+                  </div>
+                </div>
+              </Card>
+            </li>
+            <li>
+              <Card className="flex gap-4 p-6">
+                <Landmark aria-hidden className="mt-1 size-7 shrink-0 text-bronce" />
+                <div>
+                  <h3 className="font-semibold text-negro">Transferencia o depósito</h3>
+                  <p className="mt-1">A cualquiera de las cuentas oficiales de la iglesia.</p>
+                  <p className="mt-3">
+                    <a className="enlace" href="#cuentas">
+                      Ver cuentas
+                    </a>
+                  </p>
+                </div>
+              </Card>
+            </li>
+            <li>
+              <Card className="flex gap-4 p-6">
+                <Banknote aria-hidden className="mt-1 size-7 shrink-0 text-bronce" />
+                <div>
+                  <h3 className="font-semibold text-negro">Efectivo</h3>
+                  <p className="mt-1">
+                    En cada servicio dominical, en el punto designado para ofrendas.
+                  </p>
+                </div>
+              </Card>
+            </li>
+          </ul>
+          <p className="mt-6 text-sm">
+            Tu donación sostiene la obra social, la obra misional y el funcionamiento de la casa.
+          </p>
+        </Container>
+      </Section>
+
+      <Section tono="lila" id="cuentas">
         <Container angosto>
           <Heading>Cuentas para ofrendar</Heading>
           <ul className="mt-8 space-y-4">

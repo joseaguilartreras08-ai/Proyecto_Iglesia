@@ -40,15 +40,24 @@ export default async function QuienesSomosPage() {
       </EncabezadoPagina>
 
       <Section>
-        <Container className="grid gap-6 md:grid-cols-2">
-          <Card className="p-8">
-            <Heading como={3}>Visión</Heading>
-            <p className="mt-5">[Visión de la iglesia]</p>
-          </Card>
-          <Card className="p-8">
-            <Heading como={3}>Misión</Heading>
-            <p className="mt-5">[Misión de la iglesia]</p>
-          </Card>
+        <Container>
+          <Image
+            src="/img/quienes-somos/identidad.webp"
+            alt="Identidad visual de C.I.L.M. Hechos"
+            width={1600}
+            height={900}
+            className="mb-10 w-full rounded-tarjeta"
+          />
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="p-8">
+              <Heading como={3}>Visión</Heading>
+              <p className="mt-5">[Visión de la iglesia]</p>
+            </Card>
+            <Card className="p-8">
+              <Heading como={3}>Misión</Heading>
+              <p className="mt-5">[Misión de la iglesia]</p>
+            </Card>
+          </div>
         </Container>
       </Section>
 

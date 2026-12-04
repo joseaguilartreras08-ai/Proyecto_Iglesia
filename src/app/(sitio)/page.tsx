@@ -1,5 +1,6 @@
 import {
   AccesosRapidos,
+  BannerPromesa,
   BoletinPortada,
   EresNuevo,
   HeroPortada,
@@ -46,6 +47,7 @@ export default async function InicioPage() {
       <AccesosRapidos />
       <ProximosServicios sedes={sedes} />
       <ProximosEventos eventos={eventos} sedes={sedes} />
+      <BannerPromesa />
       {ultima && (
         <UltimoMensaje
           ensenanza={ultima}

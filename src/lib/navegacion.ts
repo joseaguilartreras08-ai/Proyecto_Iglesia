@@ -6,6 +6,7 @@ export const menuPrincipal: EnlaceMenu[] = [
   { href: "/servicios-y-sedes", etiqueta: "Servicios y sedes" },
   { href: "/eventos", etiqueta: "Eventos" },
   { href: "/ensenanzas", etiqueta: "Enseñanzas" },
+  { href: "/libros", etiqueta: "Libros" },
   { href: "/oracion", etiqueta: "Oración" },
   { href: "/voluntariado", etiqueta: "Voluntariado" },
   { href: "/contacto", etiqueta: "Contacto" },

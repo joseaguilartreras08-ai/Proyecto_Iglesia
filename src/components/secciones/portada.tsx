@@ -151,6 +151,23 @@ export function ProximosEventos({ eventos, sedes }: { eventos: Evento[]; sedes: 
   );
 }
 
+/** Arte de promesa de marca (manual C.I.L.M. Hechos, p. 9). */
+export function BannerPromesa() {
+  return (
+    <Section compacta>
+      <Container>
+        <Image
+          src="/img/portada/promesa-visible.webp"
+          alt="Arte de la promesa de C.I.L.M. Hechos"
+          width={1600}
+          height={900}
+          className="w-full rounded-tarjeta"
+        />
+      </Container>
+    </Section>
+  );
+}
+
 /** RF-09: último mensaje publicado. */
 export function UltimoMensaje({
   ensenanza,

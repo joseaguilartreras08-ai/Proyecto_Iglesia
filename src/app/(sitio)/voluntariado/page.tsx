@@ -1,4 +1,15 @@
-import { Baby, Camera, HandHeart, Music, Sparkles, Users, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  Camera,
+  HandHeart,
+  HeartHandshake,
+  Megaphone,
+  PersonStanding,
+  Sparkles,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import Image from "next/image";
 import { FormularioVoluntariado } from "@/components/formularios/FormularioVoluntariado";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { Card } from "@/components/ui/Card";
@@ -15,12 +26,14 @@ export const metadata = crearMetadata({
 });
 
 const iconos: Record<string, LucideIcon> = {
-  music: Music,
-  "hand-heart": HandHeart,
-  baby: Baby,
-  camera: Camera,
   users: Users,
+  "hand-heart": HandHeart,
+  camera: Camera,
+  "book-open": BookOpen,
+  "heart-handshake": HeartHandshake,
+  megaphone: Megaphone,
   sparkles: Sparkles,
+  "person-standing": PersonStanding,
 };
 
 export default async function VoluntariadoPage() {
@@ -39,10 +52,23 @@ export default async function VoluntariadoPage() {
               const Icono = iconos[equipo.icono] ?? Users;
               return (
                 <li key={equipo.id}>
-                  <Card className="h-full p-6">
-                    <Icono aria-hidden className="size-8 text-bronce" />
-                    <h3 className="mt-3 text-2xl font-semibold text-negro">{equipo.nombre}</h3>
-                    <p className="mt-2">{equipo.descripcion}</p>
+                  <Card className="h-full overflow-hidden p-0">
+                    {equipo.imagen && (
+                      <div className="relative aspect-[16/9]">
+                        <Image
+                          src={equipo.imagen.url}
+                          alt={equipo.imagen.alt}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="p-6">
+                      <Icono aria-hidden className="size-8 text-bronce" />
+                      <h3 className="mt-3 text-2xl font-semibold text-negro">{equipo.nombre}</h3>
+                      <p className="mt-2">{equipo.descripcion}</p>
+                    </div>
                   </Card>
                 </li>
               );

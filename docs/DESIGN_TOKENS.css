@@ -1,6 +1,6 @@
 /*
  * Tokens de diseño — C.I.L.M. Hechos
- * Fuente: Documento de Requerimientos v1.0, sección 2 (Identidad visual).
+ * Fuente: Manual de marca C.I.L.M. Hechos (paleta oficial, HEX de pantalla).
  * Copiar dentro de src/app/globals.css después de `@import "tailwindcss";`
  *
  * Tailwind v4 genera utilidades a partir de estas variables:
@@ -9,23 +9,32 @@
 
 @theme {
   /* ---------- Paleta oficial ---------- */
-  --color-oro: #daa520;          /* Oro metálico: marca, títulos sobre negro, líneas, detalles */
-  --color-ambar: #ffbf00;        /* Ámbar cálido: botones y llamados a la acción */
-  --color-amarillo: #ffe600;     /* Amarillo brillante: acentos puntuales, estado activo. Con moderación */
+  --color-oro: #ffd95a;          /* Dorado claro: marca, títulos y líneas sobre fondo oscuro */
+  --color-ambar: #f2c230;        /* Amarillo oscuro: botones y llamados a la acción */
+  --color-amarillo: #ffe680;     /* Amarillo claro: acentos puntuales, estado activo. Con moderación */
   --color-negro: #000000;        /* Negro profundo: portada, video, fondos oscuros */
-  --color-bronce: #cd7f32;       /* Bronce oscuro: bordes, íconos, sombras cálidas */
+  --color-bronce: #b8860b;       /* Dorado oscuro: bordes, íconos, sombras cálidas */
   --color-blanco: #ffffff;       /* Fondos de lectura, tarjetas, texto sobre negro */
-  --color-lila: #5c5fd9;         /* Lila base (aprox., por medir en la foto): acentos, botones secundarios */
-  --color-lila-claro: #a9abf5;   /* Lila claro: bordes, decoraciones, texto sobre negro */
-  --color-lila-suave: #e8e9fc;   /* Fondo suave de secciones, tarjetas y formularios */
+  --color-lila: #8e44ad;         /* Morado claro: acentos, botones secundarios */
+  --color-lila-claro: #c9a0dc;   /* Derivado claro del morado: texto sobre fondo oscuro */
+  --color-lila-suave: #f3e9f7;   /* Derivado suave: fondo de secciones, tarjetas y formularios */
+  --color-gris-neutro: #f0f0f0;  /* Gris neutro oficial: fondos y bordes sutiles */
+
+  /* ---------- Paleta complementaria (ministerios y comunicaciones) ---------- */
+  --color-fucsia: #e20a9b;
+  --color-fucsia-claro: #ff8ad4;
+  --color-petroleo: #00566b;
+  --color-petroleo-claro: #67bbcb;
+  --color-naranja: #fc4c19;
+  --color-naranja-claro: #ffa56b;
 
   /* ---------- Derivados para cumplir WCAG AA (no son colores nuevos de marca) ---------- */
-  --color-oro-texto: #7a5c0f;    /* Texto "dorado" sobre blanco (6.2:1) o lila suave (5.2:1) */
-  --color-lila-texto: #4447b8;   /* Texto lila sobre lila suave (6.2:1) o blanco (7.4:1) */
+  --color-oro-texto: #7a5c0f;    /* Texto "dorado" sobre blanco (6.2:1) o lila suave (5.3:1) */
+  --color-lila-texto: #6d2e8c;   /* Texto lila sobre lila suave (7.4:1) o blanco (8.7:1) */
   --color-bronce-texto: #8c5523; /* Texto secundario cálido sobre fondo claro (6.1:1) */
-  --color-gris-texto: #3d3d3d;   /* Párrafos sobre fondo claro */
+  --color-gris-texto: #424242;   /* Párrafos sobre fondo claro (gris oscuro oficial) */
   --color-negro-suave: #111111;  /* Tarjetas sobre fondo negro */
-  --color-morado: #30016b;       /* Fondo de la portada y de los encabezados: el morado del logo */
+  --color-morado: #450156;       /* Fondo de la portada y de los encabezados: morado institucional */
   --color-rojo-en-vivo: #c8102e; /* Solo el punto animado del botón EN VIVO, que piden las reglas de abajo */
 
   /* ---------- Tipografía (PROVISIONAL hasta confirmar la del logo, punto abierto n.º 2) ---------- */
@@ -36,7 +45,7 @@
   /* ---------- Forma y profundidad ---------- */
   --radius-tarjeta: 1rem;
   --radius-boton: 999px;
-  --shadow-calida: 0 10px 30px -10px rgb(205 127 50 / 0.35); /* sombra bronce */
+  --shadow-calida: 0 10px 30px -10px rgb(184 134 11 / 0.35); /* sombra dorado oscuro */
   --shadow-video: 0 20px 50px -12px rgb(0 0 0 / 0.6);
 }
 
@@ -45,22 +54,30 @@
  *
  * Combinación                          Ratio   Uso permitido
  * -----------------------------------  ------  -----------------------------------------
- * oro sobre negro                       9.4    ✔ títulos y texto
- * ámbar sobre negro                    12.7    ✔ todo
- * amarillo sobre negro                 16.6    ✔ todo (acentos)
- * bronce sobre negro                    6.7    ✔ todo
- * lila-claro sobre negro                9.8    ✔ todo
+ * oro sobre negro                      15.3    ✔ títulos y texto
+ * ámbar sobre negro                    12.5    ✔ todo
+ * amarillo sobre negro                 16.9    ✔ todo (acentos)
+ * bronce sobre negro                    6.5    ✔ todo
+ * lila-claro sobre negro                9.5    ✔ todo
  * blanco sobre negro                   21.0    ✔ todo
- * negro sobre ámbar (botón primario)   12.7    ✔ botón principal
- * blanco sobre lila (botón secundario)  5.1    ✔ botón secundario
- * lila sobre blanco                     5.1    ✔ texto y enlaces
- * lila sobre lila-suave                 4.3    ✘ texto normal → usar lila-texto
+ * negro sobre ámbar (botón primario)   12.5    ✔ botón principal
+ * blanco sobre lila (botón secundario)  5.9    ✔ botón secundario
+ * lila sobre blanco                     5.9    ✔ texto y enlaces
+ * lila sobre lila-suave                  5.0    ✔ texto y enlaces
+ * gris-texto sobre blanco              10.0    ✔ todo
+ * gris-texto sobre lila-suave           8.5    ✔ todo
  * oro-texto sobre blanco                6.2    ✔ todo
- * oro-texto sobre lila-suave            5.2    ✔ todo
- * bronce sobre blanco                   3.1    solo texto grande (≥ 24px) o íconos
- * oro sobre blanco                      2.2    ✘ nunca como texto; solo líneas y adornos
+ * oro-texto sobre lila-suave            5.3    ✔ todo
+ * lila-texto sobre blanco               8.7    ✔ todo
+ * lila-texto sobre lila-suave           7.4    ✔ todo
+ * bronce sobre blanco                   3.3    solo texto grande (≥ 24px) o íconos
+ * bronce sobre lila-suave               2.8    solo íconos decorativos; informativos → bronce-texto
+ * petroleo sobre blanco                 8.3    ✔ todo
+ * fucsia sobre blanco                   4.4    solo texto grande (≥ 24px) o acentos
+ * naranja sobre blanco                  3.4    solo texto grande (≥ 24px) o íconos
+ * oro sobre blanco                      1.3    ✘ nunca como texto; solo líneas y adornos
  * ámbar sobre blanco                    1.7    ✘ nunca como texto
- * amarillo sobre blanco                 1.3    ✘ nunca como texto
+ * amarillo sobre blanco                 1.2    ✘ nunca como texto
  *
  * REGLAS
  * - Portada y encabezados de página: degradado de morado (.fondo-portada) con text-blanco / text-oro.
@@ -69,4 +86,6 @@
  * - Botón primario: bg-ambar text-negro. Botón "EN VIVO": bg-ambar text-negro con punto rojo animado
  *   (respetar prefers-reduced-motion). Botón secundario: bg-lila text-blanco.
  * - Foco visible: outline 2px amarillo sobre negro; outline 2px lila-texto sobre fondo claro.
+ * - Colores complementarios (fucsia, petroleo, naranja) solo como acentos de ministerios y
+ *   comunicaciones; respetar la fila de contraste correspondiente.
  */

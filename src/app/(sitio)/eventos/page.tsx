@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { EncabezadoPagina } from "@/components/secciones/comunes";
 import { TarjetaEvento, lugarDeEvento } from "@/components/secciones/TarjetaEvento";
 import { Container } from "@/components/ui/Container";
@@ -29,6 +30,13 @@ export default async function EventosPage() {
 
       <Section>
         <Container>
+          <Image
+            src="/img/eventos/banner-eventos.webp"
+            alt="Eventos institucionales de C.I.L.M. Hechos"
+            width={1600}
+            height={900}
+            className="mb-12 w-full rounded-tarjeta"
+          />
           <Heading>Próximos eventos</Heading>
           {proximos.length ? (
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

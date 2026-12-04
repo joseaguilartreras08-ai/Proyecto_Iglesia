@@ -113,12 +113,23 @@ export interface FotoGaleria {
   fecha?: string;
 }
 
+export interface Libro {
+  id: ID;
+  slug: string;
+  titulo: string;
+  autor: string;
+  resumen: string;
+  imagen: Imagen; // portada
+  enlace?: string; // URL de la tienda en línea
+}
+
 export interface EquipoVoluntariado {
   id: ID;
   slug: string;
   nombre: string;
   descripcion: string;
   icono: string;
+  imagen?: Imagen; // foto del uniforme del equipo
 }
 
 // Formularios (envíos). Esquemas zod equivalentes en src/lib/schemas/

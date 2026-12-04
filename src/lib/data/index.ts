@@ -9,6 +9,7 @@ import type {
   EquipoVoluntariado,
   Evento,
   FotoGaleria,
+  Libro,
   Noticia,
   Pastor,
   Predicador,
@@ -19,6 +20,7 @@ import type {
 import { crearNoticiasMock, equiposMock, galeriaMock, testimoniosMock } from "./mock/contenido";
 import { crearEnsenanzasMock, predicadoresMock, temasMock } from "./mock/ensenanzas";
 import { crearEventosMock } from "./mock/eventos";
+import { librosMock } from "./mock/libros";
 import { pastoresMock } from "./mock/pastores";
 import { sedesMock } from "./mock/sedes";
 
@@ -157,4 +159,10 @@ export async function getEquiposVoluntariado(): Promise<EquipoVoluntariado[]> {
   "use cache";
   cacheLife("hours");
   return equiposMock;
+}
+
+export async function getLibros(): Promise<Libro[]> {
+  "use cache";
+  cacheLife("hours");
+  return librosMock;
 }
