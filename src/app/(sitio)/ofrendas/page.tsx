@@ -17,8 +17,7 @@ export const metadata = crearMetadata({
 });
 
 export default function OfrendasPage() {
-  const { versiculo, cuentas, enlacePago } = siteConfig.ofrendas;
-  const pagoEnLinea = siteConfig.modulos.ofrendasEnLinea && urlConfigurada(enlacePago);
+  const { versiculo, cuentas, pasarelas } = siteConfig.ofrendas;
   return (
     <>
       <EncabezadoPagina antetitulo="Generosidad" titulo="Ofrendas y donaciones">
@@ -41,14 +40,27 @@ export default function OfrendasPage() {
                 <Gift aria-hidden className="mt-1 size-7 shrink-0 text-bronce" />
                 <div>
                   <h3 className="font-semibold text-negro">En línea</h3>
-                  <p className="mt-1">Dona desde donde estés, con tarjeta o transferencia.</p>
-                  <div className="mt-3">
-                    {pagoEnLinea ? (
-                      <Button href={enlacePago} externo tamano="sm">
-                        Donar en línea
-                      </Button>
-                    ) : (
-                      <p className="text-sm text-bronce-texto">[Enlace de donación pendiente]</p>
+                  <p className="mt-1">
+                    Desde cualquier país: cada pasarela muestra su moneda y sus métodos de pago
+                    locales.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {pasarelas.map((pasarela) =>
+                      urlConfigurada(pasarela.enlace) ? (
+                        <Button
+                          key={pasarela.nombre}
+                          href={pasarela.enlace}
+                          externo
+                          tamano="sm"
+                        >{`Donar con ${pasarela.nombre}`}</Button>
+                      ) : (
+                        <span
+                          key={pasarela.nombre}
+                          className="inline-flex items-center rounded-boton border border-bronce/40 px-3 py-1 text-sm text-bronce-texto"
+                        >
+                          {pasarela.nombre}: [enlace pendiente]
+                        </span>
+                      ),
                     )}
                   </div>
                 </div>
@@ -108,13 +120,6 @@ export default function OfrendasPage() {
               </li>
             ))}
           </ul>
-          {pagoEnLinea && (
-            <div className="mt-8">
-              <Button href={enlacePago} externo tamano="lg">
-                Ofrendar en línea
-              </Button>
-            </div>
-          )}
         </Container>
       </Section>
     </>

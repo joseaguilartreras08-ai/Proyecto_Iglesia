@@ -66,7 +66,7 @@ Todo lo que aparece entre corchetes en pantalla está pendiente. Se cambia aquí
 | `[Mensaje principal de bienvenida]`, `[Subtítulo de la portada]` | `src/lib/site-config.ts` (`bienvenida`) |
 | `[Teléfono WhatsApp]`, `[Teléfono]`, `[Correo de contacto]` | `src/lib/site-config.ts` (`contacto`) |
 | `[URL Facebook]`, `[URL Instagram]`, `[URL YouTube]`, `[URL TikTok]` | `src/lib/site-config.ts` (`redes`) |
-| `[Versículo por definir]`, `[Banco]`, `[Tipo de cuenta]`, `[Número de cuenta]`, `[Titular]`, `[Enlace al medio de pago]` | `src/lib/site-config.ts` (`ofrendas`) |
+| `[Versículo por definir]`, `[Banco]`, `[Tipo de cuenta]`, `[Número de cuenta]`, `[Titular]`, `[URL de PayPal]`, `[URL de la pasarela]` | `src/lib/site-config.ts` (`ofrendas`) |
 | `[Plataforma de transmisión]`, ID del último servicio grabado | `src/lib/site-config.ts` (`enVivo`) |
 | Nombres, direcciones, ciudades, coordenadas (hoy 0,0), teléfonos, WhatsApp y horarios de las sedes | `src/lib/data/mock/sedes.ts` |
 | `[Nombre del pastor]`, `[Cargo]`, reseña y foto | `src/lib/data/mock/pastores.ts` |

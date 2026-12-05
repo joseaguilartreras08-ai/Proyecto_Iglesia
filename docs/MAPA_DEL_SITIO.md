@@ -21,7 +21,8 @@ En móvil: menú hamburguesa a pantalla completa sobre fondo negro, con "EN VIVO
 | `/ensenanzas` | RF-14 | Último mensaje destacado; grilla de mensajes con filtros por predicador, tema y tipo (video o audio), filtros en la URL; paginación |
 | `/ensenanzas/[slug]` | RF-14, RM-06 | YouTube incrustado con *facade* (miniatura y botón; el iframe carga al hacer clic), predicador, fecha, tema, descripción, pasaje bíblico y enlaces a Spotify o YouTube |
 | `/oracion` | RF-15 | Formulario de petición de oración y bloque "Siguiente paso": soy nuevo, quiero aceptar a Jesús, quiero bautizarme (cada uno con CTA a contacto o WhatsApp) |
-| `/ofrendas` | RF-16 | Versículo [por definir], cuentas bancarias [marcador], botón a medio de pago en línea (oculto si `site-config.modulos.ofrendasEnLinea = false`) |
+| `/ofrendas` | RF-16 | Versículo [por definir], módulo de donaciones con pasarelas de pago internacionales (`site-config.ofrendas.pasarelas`: botón por cada URL configurada, pendientes como marcador) y cuentas bancarias [marcador] |
+| `/libros` | Nuevo | Libros del apóstol: portada, título, autor, resumen y botón de compra cuando exista el enlace de la tienda |
 | `/contacto` | RF-17 | Formulario, teléfono, correo, WhatsApp, redes y mapa de la sede principal |
 | `/galeria` | RF-18 | Pestañas: Fotos (grilla con lightbox accesible) · Testimonios · Noticias |
 | `/noticias/[slug]` | RF-18 | Artículo de noticia |

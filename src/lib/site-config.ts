@@ -49,12 +49,19 @@ export const siteConfig = {
 
   /** Punto abierto n.º 6: módulos de la primera versión. */
   modulos: {
-    ofrendasEnLinea: false,
     enVivo: true,
   },
 
   ofrendas: {
-    enlacePago: "[Enlace al medio de pago]",
+    /**
+     * Pasarelas de pago internacionales. Pon la URL real de cada cuenta y su
+     * botón aparece en /ofrendas; las que sigan con marcador se muestran como
+     * pendientes. Cada pasarela resuelve moneda y métodos locales por sí sola.
+     */
+    pasarelas: [
+      { nombre: "PayPal (internacional)", enlace: "[URL de PayPal]" },
+      { nombre: "Tarjeta de crédito o débito", enlace: "[URL de la pasarela]" },
+    ],
     versiculo: "[Versículo por definir]",
     cuentas: [
       {
